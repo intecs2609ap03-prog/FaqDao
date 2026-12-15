@@ -8,13 +8,26 @@ import faqdao.util.FaqDaoException;
 import java.util.List;
 import java.util.ArrayList;
 
+/**
+ * Answersテーブル用のDAO
+ */
 public class AnswersDao {
 	private DbConfig _dbConfig;
 	
+	/**
+	 * コンストラクタ
+	 * @param dbConfig DBのURLやUserやパスワードを含んだデータオブジェクト
+	 */
 	public AnswersDao(DbConfig dbConfig) {
 		_dbConfig = dbConfig;
 	}
 	
+	/**
+	 * レコード作成メソッド
+	 * @param userId 回答したユーザーのid
+	 * @param postId 回答した質問のid
+	 * @param content 回答内容
+	 */
 	public void Create(int userId, int postId, String content) {
 		var query = """
 			INSERT INTO answers(userId, postId, content) VALUES (?, ?, ?);
@@ -37,6 +50,12 @@ public class AnswersDao {
 		}
 	}
 	
+	/**
+	 * 回答の一覧を取得するためのメソッド
+	 * @param limit 何個のレコードを取得するか
+	 * @param offset 何番目以降のレコードを取得するか
+	 * @return 回答情報を含んだDto
+	 */
 	public List<AnswerDto> Read(int limit, int offset) {
 		var query = """
 			SELECT 
@@ -88,6 +107,13 @@ public class AnswersDao {
 		return result;
 	}
 	
+	/**
+	 * 回答を更新するためのメソッド
+	 * @param id 対象のレコードid
+	 * @param userId 更新後のuserId
+	 * @param postId 更新後のpostId
+	 * @param content 更新後の回答内容
+	 */
 	public void Update(int id, int userId, int postId, String content) {
 		var query = """
 			UPDATE answers SET userId = ?, postId = ?, content = ? 
@@ -112,6 +138,10 @@ public class AnswersDao {
 		}
 	}
 	
+	/**
+	 * idで指定した回答を論理削除するメソッド
+	 * @param id 削除したいレコードのid
+	 */
 	public void Delete(int id) {
 		var query = """
 			UPDATE answers SET deleteFlag = 1
