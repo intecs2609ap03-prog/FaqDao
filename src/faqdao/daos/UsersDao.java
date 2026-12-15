@@ -109,7 +109,7 @@ public class UsersDao {
 	 */
 	public void update(int id, String name, String passwordHash, String mail) {
 		var query = """
-			UPDATE posts SET name = ?, passwordHash = ?, mail = ?
+			UPDATE users SET name = ?, passwordHash = ?, mail = ?
 			WHERE id = ?;
 		""";
 			
