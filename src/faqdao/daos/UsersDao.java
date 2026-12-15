@@ -8,13 +8,26 @@ import faqdao.dtos.UserDto;
 import java.util.List;
 import java.util.ArrayList;
 
+/**
+ * Usersテーブル用のDAO
+ */
 public class UsersDao {
 	private DbConfig _dbConfig;
 	
+	/**
+	 * コンストラクタ
+	 * @param dbConfig DBのURLやUserやパスワードを含んだデータオブジェクト
+	 */
 	public UsersDao(DbConfig dbConfig) {
 		_dbConfig = dbConfig;
 	}
 	
+	/**
+	 * 新しいユーザーレコードを登録するためのメソッド
+	 * @param name ユーザー名
+	 * @param passwordHash Hash化済みのパスワード
+	 * @param mail メールアドレス
+	 */
 	public void create(String name, String passwordHash, String mail) {
 		var query = """
 			INSERT INTO users(name, passwordHash, mail) VALUE (?, ?, ?);
@@ -41,6 +54,12 @@ public class UsersDao {
 		}
 	}
 	
+	/**
+	 * 登録済みのユーザー情報を取得するためのメソッド
+	 * @param limit 何件取得するか
+	 * @param offset 何番目から取得するか
+	 * @return ユーザー情報のDTOのList
+	 */
 	public List<UserDto> read(int limit, int offset) {
 		var query = """
 			SELECT * FROM users
@@ -81,6 +100,13 @@ public class UsersDao {
 		}
 	}
 	
+	/**
+	 * ユーザー情報更新用メソッド
+	 * @param id 更新したい対象のレコードのid
+	 * @param name 更新後の名前
+	 * @param passwordHash 更新後のハッシュ化済みパスワード
+	 * @param mail 更新後のメールアドレス。
+	 */
 	public void update(int id, String name, String passwordHash, String mail) {
 		var query = """
 			UPDATE posts SET name = ?, passwordHash = ?, mail = ?
@@ -106,6 +132,10 @@ public class UsersDao {
 		}
 	}
 	
+	/**
+	 * 指定したユーザー情報を論理削除するメソッド
+	 * @param id 削除対象のレコードのid
+	 */
 	public void delete(int id) {
 		var query = """
 			UPDATE users SET deleteFlag = 1
