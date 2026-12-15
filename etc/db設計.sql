@@ -43,9 +43,9 @@ INSERT INTO users (name, passwordHash, mail) VALUES ('南部', 'AAA', 'AAA@gmail
 INSERT INTO users (name, passwordHash, mail) VALUES ('有坂', 'BBB', 'BBB@gmail.com');
 INSERT INTO users (name, passwordHash, mail) VALUES ('豊和', 'CCC', 'CCC@gmail.com');
 
-INSERT INTO posts (usersId, title, content) VALUES (1, '南部の質問', '南部のコンテンツ');
-INSERT INTO posts (usersId, title, content) VALUES (2, '有坂の質問', '有坂のコンテンツ');
-INSERT INTO posts (usersId, title, content) VALUES (3, '豊和の質問', '豊和のコンテンツ');
+INSERT INTO posts (userId, title, content) VALUES (1, '南部の質問', '南部のコンテンツ');
+INSERT INTO posts (userId, title, content) VALUES (2, '有坂の質問', '有坂のコンテンツ');
+INSERT INTO posts (userId, title, content) VALUES (3, '豊和の質問', '豊和のコンテンツ');
 
 INSERT INTO answers (userId, postId, content) VALUES (1, 1, '南部の南部のための回答');
 INSERT INTO answers (userId, postId, content) VALUES (1, 2, '南部の有坂のための回答');
