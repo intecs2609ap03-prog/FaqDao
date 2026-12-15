@@ -28,7 +28,7 @@ public class AnswersDao {
 	 * @param postId 回答した質問のid
 	 * @param content 回答内容
 	 */
-	public void Create(int userId, int postId, String content) {
+	public void create(int userId, int postId, String content) {
 		var query = """
 			INSERT INTO answers(userId, postId, content) VALUES (?, ?, ?);
 		""";
@@ -56,7 +56,7 @@ public class AnswersDao {
 	 * @param offset 何番目以降のレコードを取得するか
 	 * @return 回答情報を含んだDto
 	 */
-	public List<AnswerDto> Read(int limit, int offset) {
+	public List<AnswerDto> read(int limit, int offset) {
 		var query = """
 			SELECT 
 				answers.id AS id,
@@ -114,7 +114,7 @@ public class AnswersDao {
 	 * @param postId 更新後のpostId
 	 * @param content 更新後の回答内容
 	 */
-	public void Update(int id, int userId, int postId, String content) {
+	public void update(int id, int userId, int postId, String content) {
 		var query = """
 			UPDATE answers SET userId = ?, postId = ?, content = ? 
 			WHERE id = ?;
@@ -142,7 +142,7 @@ public class AnswersDao {
 	 * idで指定した回答を論理削除するメソッド
 	 * @param id 削除したいレコードのid
 	 */
-	public void Delete(int id) {
+	public void delete(int id) {
 		var query = """
 			UPDATE answers SET deleteFlag = 1
 			WHERE id = ?;
