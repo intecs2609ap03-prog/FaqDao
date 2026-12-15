@@ -13,7 +13,7 @@ public class App {
 		var dbConfig = new DbConfig(url, user, password);
 		var answersDao = new AnswersDao(dbConfig);
 		
-		var list = answersDao.Read(100, 0);
+		var list = answersDao.read(100, 0);
 		for (var l : list) System.out.println(l);
 	}
 
