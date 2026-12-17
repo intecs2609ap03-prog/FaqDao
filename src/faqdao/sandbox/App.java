@@ -1,6 +1,6 @@
 package faqdao.sandbox;
 
-import faqdao.daos.AnswersDao;
+import faqdao.daos.UsersDao;
 import faqdao.dtos.DbConfig;
 
 public class App {
@@ -11,10 +11,9 @@ public class App {
 		var password = "pass";
 		
 		var dbConfig = new DbConfig(url, user, password);
-		var answersDao = new AnswersDao(dbConfig);
+		var usersDao = new UsersDao(dbConfig);
 		
-		var list = answersDao.read(100, 0);
-		for (var l : list) System.out.println(l);
+		usersDao.delete(1);
 	}
 
 }

@@ -30,7 +30,7 @@ public class UsersDao {
 	 */
 	public void create(String name, String passwordHash, String mail) {
 		var query = """
-			INSERT INTO users(name, passwordHash, mail) VALUE (?, ?, ?);
+			INSERT INTO users(name, passwordHash, mail) VALUES (?, ?, ?);
 		""";
 		
 		var url = _dbConfig.Url();
@@ -106,6 +106,7 @@ public class UsersDao {
 	 * @param name 更新後の名前
 	 * @param passwordHash 更新後のハッシュ化済みパスワード
 	 * @param mail 更新後のメールアドレス。
+	 * @exception faqdao.util.FaqDaoException 存在しないidが指定された際投げられる
 	 */
 	public void update(int id, String name, String passwordHash, String mail) {
 		var query = """
@@ -117,17 +118,24 @@ public class UsersDao {
 		var userName = _dbConfig.UserName();
 		var password = _dbConfig.Password();
 			
+		var updateRow = 0;
 		try (var conn = DriverManager.getConnection(url, userName, password);
 			 var stmt = conn.prepareStatement(query)) {
 			stmt.setString(1, name);
 			stmt.setString(2, passwordHash);
 			stmt.setString(3, mail);
 			stmt.setInt(4, id);
-			stmt.execute();
+			updateRow = stmt.executeUpdate();
 				
 		}catch(SQLException sqlException) {
 			var msg = sqlException.getMessage();
 			var faqDaoException = new FaqDaoException(msg);
+			throw faqDaoException;
+		}
+		
+		if(updateRow <= 0) {
+			var message = "更新できるレコードが存在しません。";
+			var faqDaoException = new FaqDaoException(message);
 			throw faqDaoException;
 		}
 	}
@@ -135,6 +143,7 @@ public class UsersDao {
 	/**
 	 * 指定したユーザー情報を論理削除するメソッド
 	 * @param id 削除対象のレコードのid
+	 * @exception faqdao.util.FaqDaoException 存在しないidが指定された際投げられる
 	 */
 	public void delete(int id) {
 		var query = """
@@ -146,14 +155,21 @@ public class UsersDao {
 		var userName = _dbConfig.UserName();
 		var password = _dbConfig.Password();
 				
+		var updateRow = 0;
 		try (var conn = DriverManager.getConnection(url, userName, password);
 			 var stmt = conn.prepareStatement(query)) {
 			stmt.setInt(1, id);
-			stmt.execute();
+			updateRow = stmt.executeUpdate();
 					
 		}catch(SQLException sqlException) {
 			var msg = sqlException.getMessage();
 			var faqDaoException = new FaqDaoException(msg);
+			throw faqDaoException;
+		}
+		
+		if(updateRow <= 0) {
+			var message = "削除できるレコードが存在しません。";
+			var faqDaoException = new FaqDaoException(message);
 			throw faqDaoException;
 		}
 	}

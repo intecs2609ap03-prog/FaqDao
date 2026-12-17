@@ -111,6 +111,7 @@ public class PostsDao {
 	 * @param userId 更新後の質問ユーザーid
 	 * @param title 更新後のタイトル
 	 * @param content 更新後の質問内容
+	 * @exception faqdao.util.FaqDaoException 存在しないidが指定された際投げられる
 	 */
 	public void update(int id, int userId, String title, String content) {
 		var query = """
@@ -121,18 +122,25 @@ public class PostsDao {
 		var url = _dbConfig.Url();
 		var userName = _dbConfig.UserName();
 		var password = _dbConfig.Password();
-				
+			
+		var updateRow = 0;
 		try (var conn = DriverManager.getConnection(url, userName, password);
 			 var stmt = conn.prepareStatement(query)) {
 			stmt.setInt(1, userId);
 			stmt.setString(2, title);
 			stmt.setString(3, content);
 			stmt.setInt(4, id);
-			stmt.execute();
+			updateRow = stmt.executeUpdate();
 					
 		}catch(SQLException sqlException) {
 			var msg = sqlException.getMessage();
 			var faqDaoException = new FaqDaoException(msg);
+			throw faqDaoException;
+		}
+		
+		if(updateRow <= 0) {
+			var message = "更新できるレコードが存在しません。";
+			var faqDaoException = new FaqDaoException(message);
 			throw faqDaoException;
 		}
 	}
@@ -140,6 +148,7 @@ public class PostsDao {
 	/**
 	 * 登録された質問を論理削除するためのメソッド
 	 * @param id 削除したい対象レコードのid
+	 * @exception faqdao.util.FaqDaoException 存在しないidが指定された際投げられる
 	 */
 	public void delete(int id) {
 		var query = """
@@ -151,14 +160,21 @@ public class PostsDao {
 		var userName = _dbConfig.UserName();
 		var password = _dbConfig.Password();
 				
+		var updateRow = 0;
 		try (var conn = DriverManager.getConnection(url, userName, password);
 			 var stmt = conn.prepareStatement(query)) {
 			stmt.setInt(1, id);
-			stmt.execute();
+			updateRow = stmt.executeUpdate();
 					
 		}catch(SQLException sqlException) {
 			var msg = sqlException.getMessage();
 			var faqDaoException = new FaqDaoException(msg);
+			throw faqDaoException;
+		}
+		
+		if(updateRow <= 0) {
+			var message = "削除できるレコードが存在しません。";
+			var faqDaoException = new FaqDaoException(message);
 			throw faqDaoException;
 		}
 	}

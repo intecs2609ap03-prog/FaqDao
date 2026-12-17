@@ -113,27 +113,35 @@ public class AnswersDao {
 	 * @param userId 更新後のuserId
 	 * @param postId 更新後のpostId
 	 * @param content 更新後の回答内容
+	 * @exception faqdao.util.FaqDaoException 存在しないidが指定された際投げられる
 	 */
 	public void update(int id, int userId, int postId, String content) {
 		var query = """
 			UPDATE answers SET userId = ?, postId = ?, content = ? 
 			WHERE id = ?;
 		""";
-			
+		
 		var url = _dbConfig.Url();
 		var userName = _dbConfig.UserName();
 		var password = _dbConfig.Password();
 			
+		var updateRow = 0;
 		try(var conn = DriverManager.getConnection(url, userName, password);
 			var stmt = conn.prepareStatement(query)) {
 			stmt.setInt(1, userId);
 			stmt.setInt(2, postId);
 			stmt.setString(3, content);
 			stmt.setInt(4, id);
-			stmt.execute();
+			updateRow = stmt.executeUpdate();
 		}catch(SQLException sqlException) {
 			var msg = sqlException.getMessage();
 			var faqDaoException = new FaqDaoException(msg);
+			throw faqDaoException;
+		}
+		
+		if(updateRow <= 0) {
+			var message = "更新できるレコードが存在しません。";
+			var faqDaoException = new FaqDaoException(message);
 			throw faqDaoException;
 		}
 	}
@@ -141,6 +149,7 @@ public class AnswersDao {
 	/**
 	 * idで指定した回答を論理削除するメソッド
 	 * @param id 削除したいレコードのid
+	 * @exception faqdao.util.FaqDaoException 存在しないidが指定された際投げられる
 	 */
 	public void delete(int id) {
 		var query = """
@@ -152,13 +161,20 @@ public class AnswersDao {
 		var userName = _dbConfig.UserName();
 		var password = _dbConfig.Password();
 			
+		var updateRow = 0;
 		try(var conn = DriverManager.getConnection(url, userName, password);
 			var stmt = conn.prepareStatement(query)) {
 			stmt.setInt(1, id);
-			stmt.execute();
+			updateRow = stmt.executeUpdate();
 		}catch(SQLException sqlException) {
 			var msg = sqlException.getMessage();
 			var faqDaoException = new FaqDaoException(msg);
+			throw faqDaoException;
+		}
+		
+		if(updateRow <= 0) {
+			var message = "削除できるレコードが存在しません。";
+			var faqDaoException = new FaqDaoException(message);
 			throw faqDaoException;
 		}
 	}
