@@ -38,6 +38,12 @@ FAQサイトのデータベースアクセスを学ぶためのJava DAOサンプ
 
 5. Eclipseで`faqdao.sandbox.App`を実行すると、回答一覧を取得してコンソールに表示します。
 
+## SQLひな型作成用GUIツールについて
+![img1](./etc/img_for_readme.png)
+本DAO用のDB基盤をボタン操作のみで整えられるような
+アプリがプロジェクトに含まれています。
+使用したい場合はsrc/dboperator/FaqDbOperatorGui.javaを実行してください。
+
 ## 主な構成
 
 | パス | 内容 |
