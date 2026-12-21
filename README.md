@@ -40,9 +40,19 @@ FAQサイトのデータベースアクセスを学ぶためのJava DAOサンプ
 
 ## SQLひな型作成用GUIツールについて
 ![img1](./etc/img_for_readme.png)
-本DAO用のDB基盤をボタン操作のみで整えられるような
-アプリがプロジェクトに含まれています。
-使用したい場合はsrc/dboperator/FaqDbOperatorGui.javaを実行してください。
+`src/dboperator/FaqDbOperatorGUI.java`には、MySQL上に本DAO用のDB基盤を作成・確認するためのGUIツールが含まれています。Eclipseでプロジェクトを開き、`FaqDbOperatorGUI`を実行すると、次の操作をボタンから選べます。
+
+| ボタン | 動作 |
+| --- | --- |
+| 現在のDBを削除 | `faq_database`を削除します |
+| 現在のDBを削除して空のDBを作成 | `faq_db`を削除して作り直します |
+| 現在のDBを削除して空テーブルまで作成 | `faq_db`を作り直し、`users`、`posts`、`answers`の空テーブルを作成します |
+| 現在のDBを削除してダミーデータまで作成 | `faq_db`と3テーブルを作り直し、動作確認用のサンプルデータを登録します |
+| 全テーブルの内容を取得 | `faq_db`内の3テーブルの内容を表示します |
+
+実行前に、`FaqDbOperatorGUI.java`の`DB_CONN_STR`、`DB_USER`、`DB_PASSWORD`を利用するMySQL環境に合わせてください。初期値は`localhost:3306`、ユーザー`root`、パスワード`pass`です。Connector/Jも必要です（セットアップの手順を参照）。EasyButtonsライブラリは`libs/EasyButtons.jar`として同梱されています。
+
+**注意:** DBを作り直すボタンは既存データを削除します。特に空DB・空テーブル・ダミーデータ作成の各操作は`faq_db`を削除してから作成し直すため、必要なデータがある環境では実行しないでください。`現在のDBを削除`ボタンだけは`faq_database`を削除する実装です。いずれも学習用の環境でのみ使用してください。
 
 ## 主な構成
 
