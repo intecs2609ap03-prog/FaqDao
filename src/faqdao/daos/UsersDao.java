@@ -173,4 +173,36 @@ public class UsersDao {
 			throw faqDaoException;
 		}
 	}
+	
+	/**
+	 * メールアドレスからハッシュ化されたパスワードを取得するメソッド
+	 * @param mail 検索するメールアドレス
+	 * @return メールドレスに紐付くハッシュ値があるなら返し、ないならnullを返す。
+	 */
+	public String getPasswordHashFromMail(String mail) {
+		var query = """
+			SELECT passwordHash FROM users
+			WHERE mail = ?;
+		""";
+		
+		var url = _dbConfig.Url();
+		var userName = _dbConfig.UserName();
+		var password = _dbConfig.Password();
+		var result = (String)null;
+		
+		try(var conn = DriverManager.getConnection(url, userName, password);
+			var stmt = conn.prepareStatement(query)) {
+			stmt.setString(1, mail);
+			try(var resultSet = stmt.executeQuery()) {
+				var isExists = resultSet.next();
+				if (isExists) result = resultSet.getString("passwordHash");
+			}
+		}catch(SQLException sqlException) {
+			var message = "削除できるレコードが存在しません。";
+			var faqDaoException = new FaqDaoException(message);
+			throw faqDaoException;
+		}
+		
+		return result;
+	}
 }

@@ -13,7 +13,7 @@ public class App {
 		var dbConfig = new DbConfig(url, user, password);
 		var usersDao = new UsersDao(dbConfig);
 		
-		usersDao.delete(1);
+		var result = usersDao.getPasswordHashFromMail("BBB@gmail.com");
+		System.out.println(result);
 	}
-
 }

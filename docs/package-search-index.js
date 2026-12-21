@@ -1,1 +1,1 @@
-packageSearchIndex = [{"l":"faqdao.daos"},{"l":"faqdao.dtos"},{"l":"faqdao.util"},{"l":"すべてのパッケージ","u":"allpackages-index.html"}];updateSearchResults();
+packageSearchIndex = [{"l":"faqdao.dtos"},{"l":"faqdao.util"},{"l":"すべてのパッケージ","u":"allpackages-index.html"}];updateSearchResults();
